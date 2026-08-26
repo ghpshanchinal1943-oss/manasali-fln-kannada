@@ -1,0 +1,1997 @@
+<!DOCTYPE html>
+<html lang="kn">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>MANASALI – FLN KANNADA LEARNING HUB | GHPS HANCHINAL</title>
+  
+  <!-- Google Fonts: Kannada & Baloo -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Baloo+Tamma+2:wght@400;600;700;800&family=Noto+Sans+Kannada:wght@400;600;700;900&display=swap" rel="stylesheet">
+  
+  <!-- Canvas Confetti for Gamification -->
+  <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
+
+  <style>
+    :root {
+      --primary: #1e40af;
+      --primary-light: #3b82f6;
+      --primary-dark: #1e3a8a;
+      --accent: #f59e0b;
+      --accent-hover: #d97706;
+      --bg-sky: #eff6ff;
+      --card-bg: #ffffff;
+      --text-dark: #0f172a;
+      --text-muted: #475569;
+      --success: #10b981;
+      --danger: #ef4444;
+      --border-rad: 18px;
+      --shadow: 0 10px 25px -5px rgba(30, 64, 175, 0.1), 0 8px 10px -6px rgba(30, 64, 175, 0.06);
+      --font-kan: 'Noto Sans Kannada', 'Baloo Tamma 2', sans-serif;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: var(--font-kan);
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    body {
+      background-color: var(--bg-sky);
+      color: var(--text-dark);
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      overflow-x: hidden;
+    }
+
+    /* Top Branding Header */
+    header {
+      background: linear-gradient(135deg, var(--primary-dark), var(--primary-light));
+      color: #ffffff;
+      padding: 12px 20px;
+      box-shadow: 0 4px 15px rgba(0,0,0,0.15);
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+    }
+
+    .header-content {
+      max-width: 1280px;
+      margin: 0 auto;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    .school-info {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .school-logo {
+      font-size: 2.2rem;
+      background: rgba(255,255,255,0.2);
+      border-radius: 50%;
+      width: 50px;
+      height: 50px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border: 2px solid #ffd700;
+    }
+
+    .school-text h1 {
+      font-size: 1.25rem;
+      font-weight: 800;
+      letter-spacing: 0.5px;
+      color: #fff;
+    }
+
+    .school-text p {
+      font-size: 0.85rem;
+      color: #e0f2fe;
+      font-weight: 600;
+    }
+
+    .user-pill {
+      background: rgba(255, 255, 255, 0.2);
+      backdrop-filter: blur(10px);
+      padding: 6px 14px;
+      border-radius: 50px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      border: 1px solid rgba(255, 255, 255, 0.4);
+      font-size: 0.9rem;
+    }
+
+    .xp-tag {
+      background: var(--accent);
+      color: #000;
+      font-weight: 700;
+      padding: 2px 8px;
+      border-radius: 12px;
+      font-size: 0.8rem;
+    }
+
+    /* Sub-bar / Navigation Tabs */
+    .nav-bar {
+      background: #ffffff;
+      border-bottom: 2px solid #e2e8f0;
+      padding: 6px 16px;
+      overflow-x: auto;
+      white-space: nowrap;
+      display: flex;
+      gap: 8px;
+      scrollbar-width: none;
+    }
+    .nav-bar::-webkit-scrollbar { display: none; }
+
+    .nav-btn {
+      background: transparent;
+      border: none;
+      padding: 8px 16px;
+      border-radius: 12px;
+      font-size: 0.95rem;
+      font-weight: 700;
+      color: var(--text-muted);
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      transition: all 0.2s ease;
+    }
+
+    .nav-btn.active, .nav-btn:hover {
+      background: #dbeafe;
+      color: var(--primary);
+      transform: translateY(-1px);
+    }
+
+    /* Main Container */
+    main {
+      flex: 1;
+      max-width: 1280px;
+      width: 100%;
+      margin: 0 auto;
+      padding: 20px 16px 40px;
+    }
+
+    .view-section {
+      display: none;
+      animation: fadeIn 0.3s ease-in-out;
+    }
+
+    .view-section.active {
+      display: block;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(8px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* Cards & Grids */
+    .hero-banner {
+      background: linear-gradient(135deg, #1e3a8a, #3b82f6);
+      border-radius: var(--border-rad);
+      color: #ffffff;
+      padding: 25px 20px;
+      text-align: center;
+      box-shadow: var(--shadow);
+      margin-bottom: 25px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .hero-banner h2 {
+      font-size: 1.8rem;
+      color: #ffd700;
+      margin-bottom: 6px;
+      font-weight: 800;
+    }
+
+    .animated-letters {
+      font-size: 1.6rem;
+      font-weight: 900;
+      letter-spacing: 6px;
+      color: #fff;
+      margin: 12px 0;
+      text-shadow: 0 2px 8px rgba(0,0,0,0.3);
+      animation: pulse 2s infinite;
+    }
+
+    @keyframes pulse {
+      0%, 100% { transform: scale(1); }
+      50% { transform: scale(1.03); color: #fde047; }
+    }
+
+    .quick-actions {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 10px;
+      margin-top: 15px;
+    }
+
+    .btn {
+      padding: 10px 20px;
+      border-radius: 14px;
+      font-weight: 700;
+      font-size: 1rem;
+      border: none;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      transition: all 0.2s ease;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+    }
+
+    .btn-primary { background: var(--primary); color: #fff; }
+    .btn-primary:hover { background: var(--primary-dark); transform: translateY(-2px); }
+    .btn-accent { background: var(--accent); color: #000; }
+    .btn-accent:hover { background: var(--accent-hover); transform: translateY(-2px); }
+    .btn-success { background: var(--success); color: #fff; }
+    .btn-outline { background: #fff; color: var(--primary); border: 2px solid var(--primary); }
+    .btn-sm { padding: 6px 12px; font-size: 0.85rem; border-radius: 10px; }
+
+    /* Module Grid */
+    .module-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+      gap: 18px;
+    }
+
+    .module-card {
+      background: var(--card-bg);
+      border-radius: var(--border-rad);
+      padding: 20px;
+      text-align: center;
+      box-shadow: var(--shadow);
+      cursor: pointer;
+      transition: all 0.25s ease;
+      border: 2px solid transparent;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+
+    .module-card:hover {
+      transform: translateY(-6px);
+      border-color: var(--primary-light);
+      box-shadow: 0 15px 30px rgba(30, 64, 175, 0.18);
+    }
+
+    .module-icon {
+      font-size: 2.8rem;
+      margin-bottom: 12px;
+      background: #eff6ff;
+      width: 70px;
+      height: 70px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border-radius: 50%;
+    }
+
+    .module-card h3 {
+      font-size: 1.15rem;
+      color: var(--text-dark);
+      margin-bottom: 6px;
+      font-weight: 700;
+    }
+
+    .module-card p {
+      font-size: 0.85rem;
+      color: var(--text-muted);
+    }
+
+    /* Learning Card / Letters View */
+    .content-box {
+      background: #fff;
+      border-radius: var(--border-rad);
+      padding: 24px;
+      box-shadow: var(--shadow);
+      margin-bottom: 20px;
+    }
+
+    .letter-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(80px, 1fr));
+      gap: 12px;
+      margin: 18px 0;
+    }
+
+    .letter-card {
+      background: #f8fafc;
+      border: 2px solid #e2e8f0;
+      border-radius: 14px;
+      font-size: 1.9rem;
+      font-weight: 800;
+      color: var(--primary-dark);
+      padding: 14px 6px;
+      text-align: center;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .letter-card:hover, .letter-card.selected {
+      background: #dbeafe;
+      border-color: var(--primary);
+      transform: scale(1.08);
+      box-shadow: 0 6px 15px rgba(59, 130, 246, 0.25);
+    }
+
+    .letter-detail-panel {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 20px;
+      align-items: center;
+      justify-content: space-around;
+      background: #f0fdf4;
+      border: 2px dashed #86efac;
+      border-radius: 16px;
+      padding: 20px;
+      margin-top: 20px;
+    }
+
+    .big-letter-display {
+      font-size: 5.5rem;
+      font-weight: 900;
+      color: var(--primary);
+      line-height: 1;
+      text-align: center;
+    }
+
+    .letter-info-text {
+      font-size: 1.2rem;
+      font-weight: 700;
+      color: #1e293b;
+    }
+
+    /* Interactive Canvas Drawing Pad */
+    .canvas-container {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 12px;
+      margin-top: 15px;
+    }
+
+    canvas#drawCanvas {
+      background: #ffffff;
+      border: 3px solid #cbd5e1;
+      border-radius: 16px;
+      cursor: crosshair;
+      touch-action: none;
+      box-shadow: inset 0 2px 8px rgba(0,0,0,0.06);
+    }
+
+    .canvas-tools {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+      justify-content: center;
+    }
+
+    /* Game and Quiz Area */
+    .quiz-card {
+      background: #fff;
+      border-radius: 18px;
+      padding: 24px;
+      box-shadow: var(--shadow);
+      max-width: 650px;
+      margin: 0 auto;
+    }
+
+    .quiz-options {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+      margin: 20px 0;
+    }
+
+    .quiz-opt-btn {
+      background: #f1f5f9;
+      border: 2px solid #cbd5e1;
+      padding: 14px;
+      border-radius: 14px;
+      font-size: 1.1rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+
+    .quiz-opt-btn:hover {
+      background: #e0e7ff;
+      border-color: var(--primary);
+    }
+
+    .timer-badge {
+      background: #fee2e2;
+      color: var(--danger);
+      font-weight: 800;
+      padding: 4px 12px;
+      border-radius: 20px;
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+    }
+
+    /* Speech & Sentence Builder */
+    .word-tile {
+      display: inline-block;
+      background: #dbeafe;
+      border: 2px solid #93c5fd;
+      color: var(--primary-dark);
+      padding: 8px 16px;
+      border-radius: 10px;
+      font-size: 1.1rem;
+      font-weight: 700;
+      margin: 5px;
+      cursor: pointer;
+      user-select: none;
+      transition: all 0.2s;
+    }
+
+    .word-tile:hover {
+      background: #bfdbfe;
+      transform: scale(1.05);
+    }
+
+    .sentence-drop-zone {
+      min-height: 60px;
+      border: 2px dashed #94a3b8;
+      border-radius: 14px;
+      padding: 10px;
+      background: #f8fafc;
+      margin: 15px 0;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+    }
+
+    /* Paragraph Reader Section */
+    .para-box {
+      font-size: 1.35rem;
+      line-height: 2.2;
+      background: #fdfdfd;
+      border: 2px solid #e2e8f0;
+      border-radius: 14px;
+      padding: 20px;
+      margin: 15px 0;
+      font-weight: 600;
+    }
+
+    .word-highlight {
+      background: #fef08a;
+      padding: 2px 6px;
+      border-radius: 6px;
+    }
+
+    /* Progress & Gamification Badges */
+    .badge-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(130px, 1fr));
+      gap: 14px;
+      margin-top: 15px;
+    }
+
+    .badge-card {
+      background: #f8fafc;
+      border: 2px solid #e2e8f0;
+      border-radius: 14px;
+      padding: 12px 8px;
+      text-align: center;
+    }
+
+    .badge-card.unlocked {
+      background: #fefce8;
+      border-color: #facc15;
+    }
+
+    .badge-icon {
+      font-size: 2.2rem;
+      margin-bottom: 4px;
+    }
+
+    .badge-title {
+      font-size: 0.8rem;
+      font-weight: 700;
+    }
+
+    /* Certificate Print Container */
+    #certificateView {
+      background: #fff;
+      border: 12px double #1e40af;
+      padding: 30px;
+      border-radius: 20px;
+      text-align: center;
+      box-shadow: var(--shadow);
+      position: relative;
+      max-width: 800px;
+      margin: 0 auto;
+    }
+
+    .cert-seal {
+      position: absolute;
+      bottom: 25px;
+      right: 30px;
+      width: 85px;
+      height: 85px;
+      border-radius: 50%;
+      background: radial-gradient(circle, #fbbf24, #b45309);
+      color: #fff;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 900;
+      font-size: 0.75rem;
+      text-align: center;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.2);
+    }
+
+    /* Modal / Popups */
+    .modal-overlay {
+      position: fixed;
+      top: 0; left: 0; right: 0; bottom: 0;
+      background: rgba(0, 0, 0, 0.65);
+      backdrop-filter: blur(4px);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      z-index: 2000;
+      padding: 16px;
+    }
+
+    .modal-card {
+      background: #ffffff;
+      border-radius: 20px;
+      padding: 25px;
+      max-width: 500px;
+      width: 100%;
+      box-shadow: 0 20px 40px rgba(0,0,0,0.25);
+      animation: modalPop 0.25s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+    }
+
+    @keyframes modalPop {
+      from { transform: scale(0.85); opacity: 0; }
+      to { transform: scale(1); opacity: 1; }
+    }
+
+    /* Footer */
+    footer {
+      background: #0f172a;
+      color: #94a3b8;
+      text-align: center;
+      padding: 20px 16px;
+      margin-top: auto;
+      border-top: 4px solid var(--accent);
+      font-size: 0.9rem;
+    }
+
+    footer .school-brand-footer {
+      color: #f8fafc;
+      font-weight: 800;
+      font-size: 1.05rem;
+      margin-bottom: 4px;
+    }
+
+    /* Print Styles for Worksheet & Certificate */
+    @media print {
+      header, .nav-bar, footer, .btn, .no-print {
+        display: none !important;
+      }
+      body {
+        background: #fff;
+      }
+      main {
+        padding: 0;
+        max-width: 100%;
+      }
+      .view-section {
+        display: block !important;
+      }
+      #certificateView, .printable-worksheet {
+        box-shadow: none !important;
+        border-width: 6px !important;
+      }
+    }
+
+    @media (max-width: 640px) {
+      .quiz-options { grid-template-columns: 1fr; }
+      .hero-banner h2 { font-size: 1.4rem; }
+      .animated-letters { font-size: 1.2rem; letter-spacing: 3px; }
+      .letter-grid { grid-template-columns: repeat(4, 1fr); }
+      .school-text h1 { font-size: 1.05rem; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- HEADER -->
+  <header>
+    <div class="header-content">
+      <div class="school-info">
+        <div class="school-logo">🏫</div>
+        <div class="school-text">
+          <h1>GHPS HANCHINAL</h1>
+          <p>TQ: KUNDAGOL | DIST: DHARWAD | 2026–27</p>
+        </div>
+      </div>
+      <div style="display: flex; align-items: center; gap: 8px;">
+        <div class="user-pill">
+          <span>👦 <strong id="headerStudentName">ವಿದ್ಯಾರ್ಥಿ</strong></span>
+          <span class="xp-tag">⭐ <span id="headerXP">0</span> XP</span>
+        </div>
+        <button class="btn btn-sm btn-accent" onclick="openLoginModal()">ಲಾಗಿನ್</button>
+      </div>
+    </div>
+  </header>
+
+  <!-- NAVIGATION BAR -->
+  <nav class="nav-bar">
+    <button class="nav-btn active" onclick="switchTab('home')">🏠 ಮುಖಪುಟ</button>
+    <button class="nav-btn" onclick="switchTab('swara')">🅰️ ಸ್ವರಗಳ ಲೋಕ</button>
+    <button class="nav-btn" onclick="switchTab('vyanjana')">🆎 ವ್ಯಂಜನ ಲೋಕ</button>
+    <button class="nav-btn" onclick="switchTab('kagunita')">🎵 ಕಾಗುಣಿತ ಲೋಕ</button>
+    <button class="nav-btn" onclick="switchTab('ottakshara')">🔗 ಒತ್ತಕ್ಷರ ಲೋಕ</button>
+    <button class="nav-btn" onclick="switchTab('pada')">🧩 ಪದಗಳ ಲೋಕ</button>
+    <button class="nav-btn" onclick="switchTab('chitra')">🖼️ ಚಿತ್ರ–ಪದ</button>
+    <button class="nav-btn" onclick="switchTab('vakya')">📝 ವಾಕ್ಯ ಲೋಕ</button>
+    <button class="nav-btn" onclick="switchTab('para')">📖 ಪ್ಯಾರಾ ಓದು</button>
+    <button class="nav-btn" onclick="switchTab('drawing')">✍️ ಬರವಣಿಗೆ</button>
+    <button class="nav-btn" onclick="switchTab('quiz')">❓ ರಸಪ್ರಶ್ನೆ (Quiz)</button>
+    <button class="nav-btn" onclick="switchTab('games')">🎮 ಆಟಗಳ ವಲಯ</button>
+    <button class="nav-btn" onclick="switchTab('dashboard')">📊 ನನ್ನ ಪ್ರಗತಿ</button>
+    <button class="nav-btn" onclick="switchTab('worksheet')">📄 ವರ್ಕ್‌ಶೀಟ್</button>
+    <button class="nav-btn" onclick="switchTab('certificate')">🏅 ಪ್ರಮಾಣಪತ್ರ</button>
+    <button class="nav-btn" onclick="switchTab('teacher')">👨‍🏫 ಶಿಕ್ಷಕರ ವರದಿ</button>
+  </nav>
+
+  <!-- MAIN APP CONTAINER -->
+  <main>
+
+    <!-- 1. HOME VIEW -->
+    <section id="view-home" class="view-section active">
+      <div class="hero-banner">
+        <div style="font-size: 0.95rem; font-weight:700; color:#fde047; text-transform:uppercase;">
+          🌟 GHPS HANCHINAL – TQ KUNDAGOL, DIST DHARWAD
+        </div>
+        <h2>MANASALI – FLN KANNADA LEARNING HUB</h2>
+        <p style="font-weight: 600; opacity: 0.95;">“ಓದು – ಬರಹ – ಅರ್ಥಗ್ರಹಣ – ಮಾತನಾಡುವಿಕೆ – ಆಟದ ಮೂಲಕ ಕನ್ನಡ ಕಲಿಕೆ”</p>
+        
+        <div class="animated-letters">
+          ಅ ಆ ಇ ಈ ಉ ಊ ಎ ಏ ಐ ಒ ಓ ಔ ಅಂ ಅಃ
+        </div>
+        <p style="font-size:0.9rem; margin-bottom: 10px;">“ನಮ್ಮ ಶಾಲೆ – ನಮ್ಮ ಹೆಮ್ಮೆ” • ಶೈಕ್ಷಣಿಕ ವರ್ಷ 2026–27</p>
+
+        <div class="quick-actions">
+          <button class="btn btn-accent" onclick="switchTab('swara')">▶ ಕಲಿಕೆ ಪ್ರಾರಂಭಿಸಿ</button>
+          <button class="btn btn-outline" onclick="openDiagnosticModal()">🧪 Baseline Test (ಪರೀಕ್ಷೆ)</button>
+          <button class="btn btn-success" onclick="switchTab('games')">🎮 ಆಟವಾಡಿ ಕಲಿಯಿರಿ</button>
+          <button class="btn btn-primary" onclick="switchTab('dashboard')">📊 ಪ್ರಗತಿ ನೋಡಿ</button>
+        </div>
+      </div>
+
+      <!-- Module Grid -->
+      <h3 style="font-size: 1.3rem; margin-bottom: 15px; color: var(--primary-dark);">📚 ಪ್ರಮುಖ ಕಲಿಕಾ ವಿಭಾಗಗಳು (FLN Modules)</h3>
+      <div class="module-grid">
+        <div class="module-card" onclick="switchTab('swara')">
+          <div class="module-icon">🅰️</div>
+          <h3>ಸ್ವರಗಳ ಲೋಕ</h3>
+          <p>ಅ ರಿಂದ ಅಃ ವರೆಗಿನ 15 ಸ್ವರಾಕ್ಷರಗಳ ಉಚ್ಚಾರಣೆ ಮತ್ತು ಚಟುವಟಿಕೆಗಳು.</p>
+        </div>
+        <div class="module-card" onclick="switchTab('vyanjana')">
+          <div class="module-icon">🆎</div>
+          <h3>ವ್ಯಂಜನಗಳ ಲೋಕ</h3>
+          <p>ವರ್ಗೀಯ, ಅಂತಃಸ್ಥ ಮತ್ತು ಉಷ್ಮ ವ್ಯಂಜನಗಳ ಪರಿಚಯ ಮತ್ತು ಆಟಗಳು.</p>
+        </div>
+        <div class="module-card" onclick="switchTab('kagunita')">
+          <div class="module-icon">🎵</div>
+          <h3>ಕಾಗುಣಿತ ಲೋಕ</h3>
+          <p>ಕನ್ನಡದ ಎಲ್ಲಾ ವ್ಯಂಜನಗಳ 16 ಗುಣಿತಾಕ್ಷರಗಳ ಜೋಡಣೆ ಮತ್ತು ಅಭ್ಯಾಸ.</p>
+        </div>
+        <div class="module-card" onclick="switchTab('ottakshara')">
+          <div class="module-icon">🔗</div>
+          <h3>ಒತ್ತಕ್ಷರ ಲೋಕ</h3>
+          <p>ಸಜಾತೀಯ ಮತ್ತು ವಿಜಾತೀಯ ಸಂಯುಕ್ತಾಕ್ಷರಗಳ ಸರಳ ಕಲಿಕೆ.</p>
+        </div>
+        <div class="module-card" onclick="switchTab('pada')">
+          <div class="module-icon">🧩</div>
+          <h3>ಪದಗಳ ಲೋಕ</h3>
+          <p>೨, ೩, ೪ ಅಕ್ಷರಗಳ ಸರಳ ಮತ್ತು ಒತ್ತಕ್ಷರ ಪದಗಳ ಓದುವಿಕೆ.</p>
+        </div>
+        <div class="module-card" onclick="switchTab('chitra')">
+          <div class="module-icon">🖼️</div>
+          <h3>ಚಿತ್ರ–ಪದ ಲೋಕ</h3>
+          <p>ಚಿತ್ರ ನೋಡಿ ಸರಿಯಾದ ಕನ್ನಡ ಪದ ಗುರುತಿಸುವ ರಸವತ್ತಾದ ಚಟುವಟಿಕೆ.</p>
+        </div>
+        <div class="module-card" onclick="switchTab('vakya')">
+          <div class="module-icon">📝</div>
+          <h3>ವಾಕ್ಯ ಲೋಕ</h3>
+          <p>ಪದಗಳನ್ನು ಸರಿಯಾದ ಕ್ರಮದಲ್ಲಿ ಜೋಡಿಸಿ ಅರ್ಥಪೂರ್ಣ ವಾಕ್ಯ ರಚಿಸಿ.</p>
+        </div>
+        <div class="module-card" onclick="switchTab('para')">
+          <div class="module-icon">📖</div>
+          <h3>ಪ್ಯಾರಾ & ಅರ್ಥಗ್ರಹಣ</h3>
+          <p>ಸರಳ ಗದ್ಯ ಭಾಗಗಳನ್ನು ಓದಿ 'ಯಾರು, ಏನು, ಎಲ್ಲಿ' ಪ್ರಶ್ನೆಗಳಿಗೆ ಉತ್ತರಿಸಿ.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2. SWARA MODULE -->
+    <section id="view-swara" class="view-section">
+      <div class="content-box">
+        <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap;">
+          <div>
+            <h2>🅰️ ಸ್ವರಗಳ ಲೋಕ (Kannada Vowels)</h2>
+            <p style="color:var(--text-muted)">ಅಕ್ಷರದ ಮೇಲೆ ಕ್ಲಿಕ್ ಮಾಡಿ, ಸರಿಯಾದ ಉಚ್ಚಾರಣೆ ಮತ್ತು ಉದಾಹರಣೆ ನೋಡಿ.</p>
+          </div>
+          <button class="btn btn-sm btn-outline" onclick="playAllSwaras()">🔊 ಎಲ್ಲಾ ಸ್ವರಗಳನ್ನು ಕೇಳಿ</button>
+        </div>
+
+        <div class="letter-grid" id="swaraGrid"></div>
+
+        <div class="letter-detail-panel" id="swaraDetail">
+          <div class="big-letter-display" id="swaraBigChar">ಅ</div>
+          <div>
+            <div class="letter-info-text" id="swaraWord">ಅ → ಅರಸ (King)</div>
+            <div style="font-size: 2.8rem; margin: 5px 0;" id="swaraEmoji">👑</div>
+            <div style="display:flex; gap:8px;">
+              <button class="btn btn-primary btn-sm" onclick="speakCurrentSwara(1)">🔊 ಕೇಳಿ (Normal)</button>
+              <button class="btn btn-outline btn-sm" onclick="speakCurrentSwara(0.6)">🐢 ನಿಧಾನವಾಗಿ</button>
+              <button class="btn btn-accent btn-sm" onclick="traceLetterFromCurrent()">✍️ Trace ಮಾಡಿ</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. VYANJANA MODULE -->
+    <section id="view-vyanjana" class="view-section">
+      <div class="content-box">
+        <h2>🆎 ವ್ಯಂಜನಗಳ ಲೋಕ (Kannada Consonants)</h2>
+        <p style="color:var(--text-muted)">ವರ್ಗೀಯ, ಅಂತಃಸ್ಥ ಮತ್ತು ಉಷ್ಮ ವ್ಯಂಜನಗಳ ಅಭ್ಯಾಸ</p>
+
+        <div style="margin-top:15px;">
+          <h4 style="color:var(--primary);">೧. ವರ್ಗೀಯ ವ್ಯಂಜನಗಳು (ಕ-ವರ್ಗದಿಂದ ಪ-ವರ್ಗ):</h4>
+          <div class="letter-grid" id="vyanjanaVargaGrid"></div>
+
+          <h4 style="color:var(--primary); margin-top:15px;">೨. ಅಂತಃಸ್ಥ & ಉಷ್ಮ ವ್ಯಂಜನಗಳು:</h4>
+          <div class="letter-grid" id="vyanjanaAvargaGrid"></div>
+        </div>
+
+        <div class="letter-detail-panel" id="vyanjanaDetail">
+          <div class="big-letter-display" id="vyanjanaBigChar">ಕ</div>
+          <div>
+            <div class="letter-info-text" id="vyanjanaWord">ಕ → ಕಮಲ (Lotus)</div>
+            <div style="font-size: 2.8rem; margin: 5px 0;" id="vyanjanaEmoji">🪷</div>
+            <div style="display:flex; gap:8px;">
+              <button class="btn btn-primary btn-sm" onclick="speakCurrentVyanjana(1)">🔊 ಉಚ್ಚಾರಣೆ</button>
+              <button class="btn btn-accent btn-sm" onclick="traceVyanjanaCurrent()">✍️ Trace ಮಾಡಿ</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. KAGUNITA MODULE -->
+    <section id="view-kagunita" class="view-section">
+      <div class="content-box">
+        <h2>🎵 ಕಾಗುಣಿತ ಲೋಕ (Kagunita Builder)</h2>
+        <p style="color:var(--text-muted)">ವ್ಯಂಜನವನ್ನು ಆಯ್ಕೆ ಮಾಡಿ ಮತ್ತು ಅದರ ಕಾಗುಣಿತ ರೂಪಗಳನ್ನು ಕಲಿಯಿರಿ:</p>
+
+        <div style="display:flex; gap:10px; align-items:center; margin:15px 0; flex-wrap:wrap;">
+          <label style="font-weight:700;">ವ್ಯಂಜನ ಆಯ್ಕೆ ಮಾಡಿ:</label>
+          <select id="kagunitaSelect" onchange="renderKagunita()" style="padding:8px 12px; border-radius:10px; font-size:1.1rem; font-weight:700; border:2px solid #3b82f6;">
+            <option value="ಕ">ಕ</option>
+            <option value="ಖ">ಖ</option>
+            <option value="ಗ">ಗ</option>
+            <option value="ಘ">ಘ</option>
+            <option value="ಚ">ಚ</option>
+            <option value="ಜ">ಜ</option>
+            <option value="ಟ">ಟ</option>
+            <option value="ತ">ತ</option>
+            <option value="ದ">ದ</option>
+            <option value="ನ">ನ</option>
+            <option value="ಪ">ಪ</option>
+            <option value="ಬ">ಬ</option>
+            <option value="ಮ">ಮ</option>
+            <option value="ಯ">ಯ</option>
+            <option value="ರ">ರ</option>
+            <option value="ಲ">ಲ</option>
+            <option value="ವ">ವ</option>
+            <option value="ಸ">ಸ</option>
+            <option value="ಹ">ಹ</option>
+          </select>
+          <button class="btn btn-sm btn-primary" onclick="playAllKagunita()">🔊 ಪೂರ್ಣ ಕಾಗುಣಿತ ಕೇಳಿ</button>
+        </div>
+
+        <div class="letter-grid" id="kagunitaGrid" style="grid-template-columns: repeat(auto-fill, minmax(70px, 1fr));"></div>
+        
+        <div style="background:#e0f2fe; padding:15px; border-radius:12px; margin-top:15px; font-weight:600;">
+          💡 <strong>ಸೂತ್ರ:</strong> ವ್ಯಂಜನ + ಸ್ವರ = ಕಾಗುಣಿತಾಕ್ಷರ (ಉದಾ: ಕ + ಆ = ಕಾ, ಕ + ಇ = ಕಿ, ಕ + ೌ = ಕೌ)
+        </div>
+      </div>
+    </section>
+
+    <!-- 5. OTTAKSHARA MODULE -->
+    <section id="view-ottakshara" class="view-section">
+      <div class="content-box">
+        <h2>🔗 ಒತ್ತಕ್ಷರ ಲೋಕ (Ottakshara World)</h2>
+        <p style="color:var(--text-muted)">ಸಜಾತೀಯ (ಒಂದೇ ಜಾತಿಯ) ಮತ್ತು ವಿಜಾತೀಯ (ಬೇರೆ ಜಾತಿಯ) ಒತ್ತಕ್ಷರಗಳು</p>
+
+        <div style="display:flex; gap:10px; margin:15px 0;">
+          <button class="btn btn-primary btn-sm" onclick="showOttaksharaType('sajateeya')">ಸಜಾತೀಯ ಒತ್ತಕ್ಷರ</button>
+          <button class="btn btn-outline btn-sm" onclick="showOttaksharaType('vijateeya')">ವಿಜಾತೀಯ ಒತ್ತಕ್ಷರ</button>
+        </div>
+
+        <div id="ottaksharaContainer" class="letter-grid" style="grid-template-columns: repeat(auto-fill, minmax(130px, 1fr));"></div>
+      </div>
+    </section>
+
+    <!-- 6. PADA MODULE -->
+    <section id="view-pada" class="view-section">
+      <div class="content-box">
+        <h2>🧩 ಪದಗಳ ಲೋಕ (Word Practice)</h2>
+        <div style="display:flex; gap:8px; margin:12px 0; flex-wrap:wrap;">
+          <button class="btn btn-sm btn-primary" onclick="renderWords(2)">೨ ಅಕ್ಷರದ ಪದಗಳು</button>
+          <button class="btn btn-sm btn-outline" onclick="renderWords(3)">೩ ಅಕ್ಷರದ ಪದಗಳು</button>
+          <button class="btn btn-sm btn-outline" onclick="renderWords(4)">೪ ಅಕ್ಷರದ ಪದಗಳು</button>
+          <button class="btn btn-sm btn-accent" onclick="renderWords('otta')">ಒತ್ತಕ್ಷರ ಪದಗಳು</button>
+        </div>
+        <div class="letter-grid" id="padaGrid" style="grid-template-columns: repeat(auto-fill, minmax(120px, 1fr));"></div>
+      </div>
+    </section>
+
+    <!-- 7. CHITRA-PADA MODULE -->
+    <section id="view-chitra" class="view-section">
+      <div class="content-box" style="text-align:center;">
+        <h2>🖼️ ಚಿತ್ರ–ಪದ ಲೋಕ (Picture to Word Match)</h2>
+        <p style="color:var(--text-muted)">ಚಿತ್ರವನ್ನು ನೋಡಿ ಸರಿಯಾದ ಕನ್ನಡ ಪದವನ್ನು ಆಯ್ಕೆ ಮಾಡಿ:</p>
+
+        <div style="margin:25px auto; max-width:400px; padding:20px; background:#f8fafc; border-radius:18px; border:2px solid #cbd5e1;">
+          <div style="font-size: 5rem;" id="chitraEmoji">🐘</div>
+          <div style="font-size:1.3rem; font-weight:700; margin:12px 0;" id="chitraPrompt">ಈ ಚಿತ್ರದ ಹೆಸರೇನು?</div>
+          
+          <div class="quiz-options" id="chitraOptions"></div>
+          <div id="chitraFeedback" style="font-weight:700; min-height:24px;"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 8. VAKYA MODULE -->
+    <section id="view-vakya" class="view-section">
+      <div class="content-box">
+        <h2>📝 ವಾಕ್ಯ ಲೋಕ (Sentence Builder)</h2>
+        <p style="color:var(--text-muted)">ಪದಗಳನ್ನು ಸರಿಯಾದ ಕ್ರಮದಲ್ಲಿ ಕ್ಲಿಕ್ ಮಾಡಿ ಅರ್ಥಪೂರ್ಣ ವಾಕ್ಯ ರಚಿಸಿ:</p>
+
+        <div style="margin:20px 0;">
+          <h4 id="vakyaHint" style="color:var(--primary);">ಗುರಿ ವಾಕ್ಯ: "ಮನೆಯ ಮುಂದೆ ಸುಂದರ ತೋಟವಿದೆ."</h4>
+          <div class="sentence-drop-zone" id="vakyaDropZone"></div>
+          <div id="vakyaTileBank" style="margin-top:15px;"></div>
+        </div>
+
+        <div style="display:flex; gap:10px;">
+          <button class="btn btn-success" onclick="checkSentence()">✔️ ಸರಿ ಇದೆಯೇ ಪರೀಕ್ಷಿಸಿ</button>
+          <button class="btn btn-outline" onclick="resetSentence()">🔄 ಮರುಹೊಂದಿಸಿ</button>
+          <button class="btn btn-primary" onclick="nextSentence()">ಮುಂದಿನ ವಾಕ್ಯ ➡️</button>
+        </div>
+        <div id="vakyaFeedback" style="margin-top:10px; font-weight:700;"></div>
+      </div>
+    </section>
+
+    <!-- 9. PARA ODU & COMPREHENSION -->
+    <section id="view-para" class="view-section">
+      <div class="content-box">
+        <h2>📖 ಪ್ಯಾರಾ ಓದು & ಅರ್ಥಗ್ರಹಣ (Reading Comprehension)</h2>
+        
+        <div style="display:flex; gap:8px; margin:12px 0;">
+          <button class="btn btn-sm btn-primary" onclick="loadPara(0)">ಹಂತ ೧ (Beginner)</button>
+          <button class="btn btn-sm btn-outline" onclick="loadPara(1)">ಹಂತ ೨ (Intermediate)</button>
+          <button class="btn btn-sm btn-outline" onclick="loadPara(2)">ಹಂತ ೩ (Advanced)</button>
+        </div>
+
+        <div class="para-box" id="paraText">
+          ನಮ್ಮ ಊರು ಹಂಚಿನಾಳ. ಹಂಚಿನಾಳ ಸುಂದರವಾದ ಗ್ರಾಮ. ನಮ್ಮ ಶಾಲೆಯ ಹೆಸರು ಸರಕಾರಿ ಹಿರಿಯ ಪ್ರಾಥಮಿಕ ಶಾಲೆ ಹಂಚಿನಾಳ. ಶಾಲೆಯಲ್ಲಿ ಸುಂದರವಾದ ಹೂದೋಟ ಮತ್ತು ಆಟದ ಮೈದಾನವಿದೆ. ನಾವೆಲ್ಲರೂ ಪ್ರತಿದಿನ ಶಾಲೆಗೆ ಹೋಗಿ ಶ್ರದ್ಧೆಯಿಂದ ಕಲಿಯುತ್ತೇವೆ.
+        </div>
+
+        <div style="display:flex; gap:10px; margin-bottom:20px;">
+          <button class="btn btn-primary" onclick="readParaSpeech(1)">🔊 ಓದು ಕೇಳಿ</button>
+          <button class="btn btn-outline" onclick="readParaSpeech(0.7)">🐢 ನಿಧಾನವಾಗಿ</button>
+          <button class="btn btn-accent" onclick="window.speechSynthesis.cancel()">⏹️ ನಿಲ್ಲಿಸಿ</button>
+        </div>
+
+        <h3 style="color:var(--primary); margin-top:20px;">🧠 ಅರ್ಥಗ್ರಹಣ ಪ್ರಶ್ನೆಗಳು (Comprehension Questions)</h3>
+        <div id="paraQuestions" style="margin-top:10px;"></div>
+      </div>
+    </section>
+
+    <!-- 10. DRAWING & TRACING CANVAS -->
+    <section id="view-drawing" class="view-section">
+      <div class="content-box">
+        <h2>✍️ ಬರವಣಿಗೆ ಅಭ್ಯಾಸ (Finger / Mouse Kannada Tracing)</h2>
+        <p style="color:var(--text-muted)">ಕ್ಯಾನ್ವಾಸ್ ಮೇಲೆ ಕನ್ನಡ ಅಕ್ಷರ ಬರೆಯಿರಿ / ಟ್ರೇಸ್ ಮಾಡಿ:</p>
+
+        <div style="display:flex; gap:10px; margin:10px 0; align-items:center; flex-wrap:wrap;">
+          <label style="font-weight:700;">ಮಾದರಿ ಅಕ್ಷರ:</label>
+          <button class="btn btn-sm btn-outline" onclick="setTraceChar('ಅ')">ಅ</button>
+          <button class="btn btn-sm btn-outline" onclick="setTraceChar('ಆ')">ಆ</button>
+          <button class="btn btn-sm btn-outline" onclick="setTraceChar('ಕ')">ಕ</button>
+          <button class="btn btn-sm btn-outline" onclick="setTraceChar('ತ')">ತ</button>
+          <button class="btn btn-sm btn-outline" onclick="setTraceChar('ಮ್ಮ')">ಮ್ಮ</button>
+          <button class="btn btn-sm btn-outline" onclick="setTraceChar('')">ಖಾಲಿ (Free Draw)</button>
+        </div>
+
+        <div class="canvas-container">
+          <canvas id="drawCanvas" width="340" height="340"></canvas>
+          <div class="canvas-tools">
+            <button class="btn btn-outline btn-sm" onclick="setBrushColor('#1e40af')">🔵 ನೀಲಿ</button>
+            <button class="btn btn-outline btn-sm" onclick="setBrushColor('#dc2626')">🔴 ಕೆಂಪು</button>
+            <button class="btn btn-outline btn-sm" onclick="setBrushColor('#16a34a')">🟢 ಹಸಿರು</button>
+            <button class="btn btn-outline btn-sm" onclick="setBrushColor('#000000')">⚫ ಕಪ್ಪು</button>
+            <button class="btn btn-accent btn-sm" onclick="clearCanvas()">🗑️ Clear</button>
+            <button class="btn btn-success btn-sm" onclick="saveWriting()">⭐ ಬರೆದಿದ್ದನ್ನು ಪೂರ್ಣಗೊಳಿಸಿ (+20 XP)</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 11. QUIZ ZONE -->
+    <section id="view-quiz" class="view-section">
+      <div class="quiz-card">
+        <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:15px;">
+          <span style="font-weight:800; color:var(--primary);">FLN Kannada Quiz Zone</span>
+          <span class="timer-badge">⏱️ <span id="quizTimer">10</span> ಸೆಕೆಂಡ್</span>
+        </div>
+
+        <div style="margin-bottom:10px; font-size:0.9rem; color:var(--text-muted);">
+          ಪ್ರಶ್ನೆ <span id="quizCurrentIndex">1</span> / 5
+        </div>
+
+        <h3 id="quizQuestionText" style="font-size:1.3rem; margin-bottom:15px;">ಪ್ರಶ್ನೆ ಇಲ್ಲಿ ಬರುತ್ತದೆ</h3>
+
+        <div class="quiz-options" id="quizOptionButtons"></div>
+
+        <div id="quizResultMsg" style="font-weight:700; text-align:center; min-height:24px;"></div>
+      </div>
+    </section>
+
+    <!-- 12. GAMES ZONE -->
+    <section id="view-games" class="view-section">
+      <div class="content-box" style="text-align:center;">
+        <h2>🎮 ಆಟಗಳ ಲೋಕ (FLN Kannada Mini Games)</h2>
+        <p style="color:var(--text-muted)">ಆಟವಾಡುತ್ತಾ ಕನ್ನಡ ಅಕ್ಷರ ಮತ್ತು ಪದಗಳನ್ನು ವೇಗವಾಗಿ ಕಲಿಯಿರಿ!</p>
+
+        <div class="quick-actions" style="margin:20px 0;">
+          <button class="btn btn-primary" onclick="initBalloonGame()">🎈 ಬಲೂನ್ ಪಾಪ್ ಆಟ (Balloon Catch)</button>
+          <button class="btn btn-accent" onclick="initMemoryGame()">🃏 ನೆನಪಿನ ಶಕ್ತಿ ಆಟ (Memory Match)</button>
+        </div>
+
+        <div id="gamePlayArea" style="min-height:300px; background:#f1f5f9; border-radius:18px; padding:20px; display:flex; flex-wrap:wrap; justify-content:center; align-items:center; gap:12px; position:relative; overflow:hidden;">
+          <p style="font-weight:700; color:var(--text-muted);">ಮೇಲಿನ ಯಾವುದಾದರೂ ಆಟವನ್ನು ಆಯ್ಕೆ ಮಾಡಿ!</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- 13. STUDENT PROGRESS DASHBOARD -->
+    <section id="view-dashboard" class="view-section">
+      <div class="content-box">
+        <h2>📊 ವಿದ್ಯಾರ್ಥಿ ಪ್ರಗತಿ ವಿವರ (FLN Progress)</h2>
+        <p style="color:var(--text-muted)">GHPS HANCHINAL • ಶೈಕ್ಷಣಿಕ ವರ್ಷ 2026–27</p>
+
+        <div style="display:grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap:15px; margin:20px 0;">
+          <div style="background:#eff6ff; padding:15px; border-radius:14px; text-align:center;">
+            <div style="font-size:2rem;">⭐</div>
+            <div style="font-size:1.4rem; font-weight:800; color:var(--primary);" id="dashXP">0</div>
+            <div style="font-size:0.85rem; font-weight:600;">ಒಟ್ಟು XP Points</div>
+          </div>
+          <div style="background:#fefce8; padding:15px; border-radius:14px; text-align:center;">
+            <div style="font-size:2rem;">🔥</div>
+            <div style="font-size:1.4rem; font-weight:800; color:#ca8a04;" id="dashStreak">1 Days</div>
+            <div style="font-size:0.85rem; font-weight:600;">Daily Streak</div>
+          </div>
+          <div style="background:#f0fdf4; padding:15px; border-radius:14px; text-align:center;">
+            <div style="font-size:2rem;">🎯</div>
+            <div style="font-size:1.4rem; font-weight:800; color:var(--success);" id="dashLevel">Beginner</div>
+            <div style="font-size:0.85rem; font-weight:600;">ಪ್ರಸ್ತುತ ಮಟ್ಟ</div>
+          </div>
+          <div style="background:#fae8ff; padding:15px; border-radius:14px; text-align:center;">
+            <div style="font-size:2rem;">🏆</div>
+            <div style="font-size:1.4rem; font-weight:800; color:#9333ea;" id="dashBadgesCount">3</div>
+            <div style="font-size:0.85rem; font-weight:600;">ಗಳಿಸಿದ Badges</div>
+          </div>
+        </div>
+
+        <h3 style="color:var(--primary); margin-top:20px;">🏅 ಗಳಿಸಿದ ಗೌರವ ಬ್ಯಾಡ್ಜ್‌ಗಳು (Achievement Badges)</h3>
+        <div class="badge-grid" id="badgeContainer"></div>
+      </div>
+    </section>
+
+    <!-- 14. WORKSHEET GENERATOR -->
+    <section id="view-worksheet" class="view-section">
+      <div class="content-box no-print">
+        <h2>📄 FLN Kannada Worksheet Generator</h2>
+        <p style="color:var(--text-muted)">ಆಫ್‌ಲೈನ್ ತರಗತಿ ಅಭ್ಯಾಸಕ್ಕಾಗಿ ವರ್ಕ್‌ಶೀಟ್ ರಚಿಸಿ ಪ್ರಿಂಟ್ ತೆಗೆದುಕೊಳ್ಳಿ:</p>
+
+        <div style="display:flex; gap:12px; margin:15px 0; flex-wrap:wrap;">
+          <label><input type="checkbox" id="wsSwaras" checked /> ಸ್ವರಗಳ ಅಭ್ಯಾಸ</label>
+          <label><input type="checkbox" id="wsVyanjana" checked /> ವ್ಯಂಜನಗಳ ಅಭ್ಯಾಸ</label>
+          <label><input type="checkbox" id="wsKagunita" checked /> ಕಾಗುಣಿತ ಜೋಡಣೆ</label>
+          <label><input type="checkbox" id="wsWords" checked /> ಪದ ರಚನೆ</label>
+        </div>
+
+        <div style="display:flex; gap:10px;">
+          <button class="btn btn-primary" onclick="generateWorksheet()">⚡ Generate Worksheet</button>
+          <button class="btn btn-success" onclick="window.print()">🖨️ Print Worksheet / Save PDF</button>
+        </div>
+      </div>
+
+      <div id="worksheetPrintArea" class="content-box printable-worksheet" style="margin-top:20px; border:2px dashed #64748b; background:#fff;">
+        <div style="text-align:center; border-bottom:2px solid #000; padding-bottom:10px; margin-bottom:15px;">
+          <h2 style="font-size:1.5rem; font-weight:900;">GHPS HANCHINAL</h2>
+          <p style="font-weight:700;">TQ: KUNDAGOL | DIST: DHARWAD | FLN KANNADA WORKSHEET 2026–27</p>
+          <div style="display:flex; justify-content:space-between; margin-top:10px; font-weight:600;">
+            <span>ವಿದ್ಯಾರ್ಥಿಯ ಹೆಸರು: ________________________</span>
+            <span>ತರಗತಿ: _____</span>
+            <span>ದಿನಾಂಕ: __________</span>
+          </div>
+        </div>
+
+        <div id="wsGeneratedContent">
+          <!-- Dynamic Worksheet Content -->
+          <div style="margin:15px 0;">
+            <p><strong>೧. ಕೆಳಗಿನ ಖಾಲಿ ಜಾಗದಲ್ಲಿ ಬಿಟ್ಟುಹೋದ ಸ್ವರಾಕ್ಷರಗಳನ್ನು ಬರೆಯಿರಿ:</strong></p>
+            <p style="font-size:1.3rem; letter-spacing:8px; margin:10px 0;">ಅ ___ ಇ ___ ಉ ___ ಋ ___ ಏ ___ ಒ ___ ಔ ___ ಅಃ</p>
+          </div>
+          <div style="margin:15px 0;">
+            <p><strong>೨. 'ಕ' ಮತ್ತು 'ಮ' ಅಕ್ಷರಗಳ ಕಾಗುಣಿತವನ್ನು ಪೂರ್ಣಗೊಳಿಸಿ:</strong></p>
+            <p style="font-size:1.1rem; line-height:2;">ಕ, ಕಾ, ಕಿ, ಕೀ, ____, ____, ಕೆ, ಕೇ, ಕೈ, ____, ಕೋ, ಕೌ, ಕಂ, ಕಃ</p>
+          </div>
+          <div style="margin:15px 0;">
+            <p><strong>೩. ಅಕ್ಷರಗಳನ್ನು ಜೋಡಿಸಿ ಅರ್ಥಪೂರ್ಣ ಪದ ಬರೆಯಿರಿ:</strong></p>
+            <p style="line-height:2.2;">ಅ) ರ + ಮ = ___________ &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; ಆ) ನೆ + ಮಾ = ___________ &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; ಇ) ಲ + ಮ + ಕ = ___________</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 15. CERTIFICATE GENERATOR -->
+    <section id="view-certificate" class="view-section">
+      <div style="text-align:center; margin-bottom:15px;" class="no-print">
+        <h2>🏅 FLN Kannada Champion Certificate</h2>
+        <p style="color:var(--text-muted)">ಮಗುವಿನ ಹೆಸರು ನಮೂದಿಸಿ ಅಧಿಕೃತ ಶಾಲಾ ಪ್ರಮಾಣಪತ್ರವನ್ನು ಪ್ರಿಂಟ್ ಮಾಡಿ:</p>
+        <button class="btn btn-success" onclick="window.print()">🖨️ ಪ್ರಿಂಟ್ / Save as PDF Certificate</button>
+      </div>
+
+      <div id="certificateView">
+        <div style="border:3px solid #1e40af; padding:25px; border-radius:12px; background:#fffbf0;">
+          <div style="font-size:1.8rem;">🏫</div>
+          <h2 style="color:var(--primary-dark); font-size:1.9rem; font-weight:900;">GHPS HANCHINAL</h2>
+          <p style="font-weight:700; color:#475569; font-size:0.95rem;">ತಾಲೂಕು: ಕುಂದಗೋಳ | ಜಿಲ್ಲೆ: ಧಾರವಾಡ | ಕರ್ನಾಟಕ</p>
+          <div style="height:3px; background:linear-gradient(to right, transparent, #1e40af, transparent); margin:15px 0;"></div>
+          
+          <h3 style="color:#b45309; font-size:1.5rem; letter-spacing:1px; margin:10px 0;">ಪ್ರಮಾಣ ಪತ್ರ (CERTIFICATE OF ACHIEVEMENT)</h3>
+          <p style="font-size:1.1rem; line-height:1.8; margin:15px 0;">
+            ಇವರು ೨೦೨೬–೨೭ನೇ ಶೈಕ್ಷಣಿಕ ಸಾಲಿನಲ್ಲಿ <strong>GHPS ಹಂಚಿನಾಳ</strong> ಶಾಲೆಯ FLN ಕನ್ನಡ ಕಲಿಕಾ ವೇದಿಕೆಯಲ್ಲಿ ಅಕ್ಷರ, ಕಾಗುಣಿತ, ಒತ್ತಕ್ಷರ, ಸರಳ ವಾಕ್ಯ ಮತ್ತು ಪ್ಯಾರಾ ಓದುವಿಕೆ ಹಾಗೂ ಅರ್ಥಗ್ರಹಣ ಸಾಮರ್ಥ್ಯಗಳನ್ನು ಯಶಸ್ವಿಯಾಗಿ ಪೂರ್ಣಗೊಳಿಸಿ 
+            <br><br>
+            <span style="font-size:1.6rem; color:var(--primary); font-weight:900; border-bottom:2px dashed #1e40af;" id="certStudentName">ಕುಮಾರ / ಕುಮಾರಿ ವಿದ್ಯಾರ್ಥಿ</span>
+            <br><br>
+            <strong>"FLN KANNADA LEARNING CHAMPION"</strong> ಆಗಿ ಹೊರಹೊಮ್ಮಿದ್ದಾರೆ ಎಂದು ಪ್ರಮಾಣೀಕರಿಸಲಾಗಿದೆ.
+          </p>
+
+          <div style="display:flex; justify-content:space-between; margin-top:40px; padding:0 20px; font-weight:700;">
+            <div>
+              <div>____________________</div>
+              <div style="font-size:0.9rem; color:#64748b;">FLN ಶಿಕ್ಷಕರ ಸಹಿ</div>
+            </div>
+            <div>
+              <div>____________________</div>
+              <div style="font-size:0.9rem; color:#64748b;">ಮುಖ್ಯೋಪಾಧ್ಯಾಯರು, GHPS ಹಂಚಿನಾಳ</div>
+            </div>
+          </div>
+        </div>
+        <div class="cert-seal">FLN<br>CHAMPION<br>2026-27</div>
+      </div>
+    </section>
+
+    <!-- 16. TEACHER DASHBOARD -->
+    <section id="view-teacher" class="view-section">
+      <div class="content-box">
+        <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap;">
+          <div>
+            <h2>👨‍🏫 ಶಿಕ್ಷಕರ ವರದಿ (Teacher FLN Analytics Dashboard)</h2>
+            <p style="color:var(--text-muted)">GHPS HANCHINAL – ತರಗತಿವಾರು FLN ಪ್ರಗತಿ ಪರಿಶೀಲನೆ</p>
+          </div>
+          <button class="btn btn-outline btn-sm no-print" onclick="window.print()">🖨️ ತರಗತಿ ವರದಿ ಡೌನ್‌ಲೋಡ್</button>
+        </div>
+
+        <div style="margin-top:20px; overflow-x:auto;">
+          <table style="width:100%; border-collapse:collapse; text-align:left; font-size:0.95rem;">
+            <thead>
+              <tr style="background:#1e40af; color:#fff;">
+                <th style="padding:10px; border:1px solid #cbd5e1;">ಕ್ರ.ಸಂ.</th>
+                <th style="padding:10px; border:1px solid #cbd5e1;">ವಿದ್ಯಾರ್ಥಿಯ ಹೆಸರು</th>
+                <th style="padding:10px; border:1px solid #cbd5e1;">ತರಗತಿ</th>
+                <th style="padding:10px; border:1px solid #cbd5e1;">ಗಳಿಸಿದ XP</th>
+                <th style="padding:10px; border:1px solid #cbd5e1;">FLN ಹಂತ</th>
+                <th style="padding:10px; border:1px solid #cbd5e1;">ಸ್ಥಿತಿ</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td style="padding:8px; border:1px solid #cbd5e1;">೧</td>
+                <td style="padding:8px; border:1px solid #cbd5e1; font-weight:700;">ಆಕಾಶ್ ಹಂಚಿನಾಳ</td>
+                <td style="padding:8px; border:1px solid #cbd5e1;">3</td>
+                <td style="padding:8px; border:1px solid #cbd5e1;">450 XP</td>
+                <td style="padding:8px; border:1px solid #cbd5e1;">Proficient</td>
+                <td style="padding:8px; border:1px solid #cbd5e1; color:green; font-weight:700;">ಉತ್ತಮ ಓದುಗ</td>
+              </tr>
+              <tr>
+                <td style="padding:8px; border:1px solid #cbd5e1;">೨</td>
+                <td style="padding:8px; border:1px solid #cbd5e1; font-weight:700;">ಭಾಗ್ಯಶ್ರೀ ಕುಂದಗೋಳ</td>
+                <td style="padding:8px; border:1px solid #cbd5e1;">2</td>
+                <td style="padding:8px; border:1px solid #cbd5e1;">380 XP</td>
+                <td style="padding:8px; border:1px solid #cbd5e1;">Developing</td>
+                <td style="padding:8px; border:1px solid #cbd5e1; color:blue; font-weight:700;">ಕಾಗುಣಿತ ಹಂತ</td>
+              </tr>
+              <tr>
+                <td style="padding:8px; border:1px solid #cbd5e1;">೩</td>
+                <td style="padding:8px; border:1px solid #cbd5e1; font-weight:700;">ಚೇತನ್ ಪಾಟೀಲ</td>
+                <td style="padding:8px; border:1px solid #cbd5e1;">4</td>
+                <td style="padding:8px; border:1px solid #cbd5e1;">520 XP</td>
+                <td style="padding:8px; border:1px solid #cbd5e1;">Master</td>
+                <td style="padding:8px; border:1px solid #cbd5e1; color:green; font-weight:700;">FLN Champion</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- LOGIN MODAL -->
+  <div class="modal-overlay" id="loginModal" style="display:none;">
+    <div class="modal-card">
+      <h3 style="color:var(--primary); margin-bottom:10px;">👦 ವಿದ್ಯಾರ್ಥಿ ವಿವರ (Student Login)</h3>
+      <p style="font-size:0.85rem; color:var(--text-muted); margin-bottom:15px;">ನಿಮ್ಮ ಹೆಸರು ಮತ್ತು ತರಗತಿಯನ್ನು ದಾಖಲಿಸಿ:</p>
+      
+      <div style="margin-bottom:12px;">
+        <label style="font-weight:700; display:block; margin-bottom:4px;">ವಿದ್ಯಾರ್ಥಿಯ ಹೆಸರು:</label>
+        <input type="text" id="inputStudentName" placeholder="ಉದಾ: ಆಕಾಶ್" style="width:100%; padding:10px; border-radius:10px; border:2px solid #cbd5e1; font-size:1rem;" />
+      </div>
+
+      <div style="margin-bottom:20px;">
+        <label style="font-weight:700; display:block; margin-bottom:4px;">ತರಗತಿ (Class):</label>
+        <select id="inputStudentClass" style="width:100%; padding:10px; border-radius:10px; border:2px solid #cbd5e1; font-size:1rem;">
+          <option value="1">ತರಗತಿ ೧</option>
+          <option value="2">ತರಗತಿ ೨</option>
+          <option value="3" selected>ತರಗತಿ ೩</option>
+          <option value="4">ತರಗತಿ ೪</option>
+          <option value="5">ತರಗತಿ ೫</option>
+        </select>
+      </div>
+
+      <div style="display:flex; justify-content:flex-end; gap:10px;">
+        <button class="btn btn-outline" onclick="closeLoginModal()">ರದ್ದುಮಾಡಿ</button>
+        <button class="btn btn-primary" onclick="saveStudentProfile()">ಪ್ರಾರಂಭಿಸಿ 🚀</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- DIAGNOSTIC BASELINE MODAL -->
+  <div class="modal-overlay" id="diagModal" style="display:none;">
+    <div class="modal-card">
+      <h3 style="color:var(--primary); margin-bottom:10px;">🧪 FLN Baseline Diagnostic Test</h3>
+      <p style="font-size:0.9rem; margin-bottom:15px;" id="diagQuestion">ಪ್ರಶ್ನೆ: 'ಕ' ಅಕ್ಷರದ ನಂತರ ಬರುವ ಅಕ್ಷರ ಯಾವುದು?</p>
+      
+      <div class="quiz-options" id="diagOptions">
+        <button class="quiz-opt-btn" onclick="answerDiag(true)">ಖ</button>
+        <button class="quiz-opt-btn" onclick="answerDiag(false)">ಗ</button>
+        <button class="quiz-opt-btn" onclick="answerDiag(false)">ಚ</button>
+        <button class="quiz-opt-btn" onclick="answerDiag(false)">ತ</button>
+      </div>
+      <button class="btn btn-outline btn-sm" onclick="closeDiagModal()" style="margin-top:10px;">ಮುಚ್ಚಿ</button>
+    </div>
+  </div>
+
+  <!-- FOOTER -->
+  <footer>
+    <div class="school-brand-footer">GHPS HANCHINAL | TQ KUNDAGOL | DIST DHARWAD | KARNATAKA</div>
+    <div>MANASALI – FLN KANNADA LEARNING HUB • ಶೈಕ್ಷಣಿಕ ವರ್ಷ ೨೦೨೬–೨೭</div>
+    <div style="font-size:0.8rem; margin-top:6px; color:#64748b;">ಅಕ್ಷರ ಕಲಿಕೆ • ಕಾಗುಣಿತ • ಒತ್ತಕ್ಷರ • ವಾಕ್ಯ • ಪ್ಯಾರಾ ಓದು • ಅರ್ಥಗ್ರಹಣ</div>
+  </footer>
+
+  <!-- JAVASCRIPT ENGINE -->
+  <script>
+    /* ==========================================================
+       DATA STRUCTURES & CURRICULUM
+       ========================================================== */
+    const swaraList = [
+      { char: "ಅ", word: "ಅರಸ (King)", emoji: "👑" },
+      { char: "ಆ", word: "ಆನೆ (Elephant)", emoji: "🐘" },
+      { char: "ಇ", word: "ಇಲಿ (Rat)", emoji: "🐀" },
+      { char: "ಈ", word: "ಈಜು (Swim)", emoji: "🏊" },
+      { char: "ಉ", word: "ಉಡುಗೊರೆ (Gift)", emoji: "🎁" },
+      { char: "ಊ", word: "ಊಟ (Meal)", emoji: "🍲" },
+      { char: "ಋ", word: "ಋಷಿ (Sage)", emoji: "🧘" },
+      { char: "ಎ", word: "ಎಲೆ (Leaf)", emoji: "🍃" },
+      { char: "ಏ", word: "ಏಣಿ (Ladder)", emoji: "🪜" },
+      { char: "ಐ", word: "ಐದು (Five)", emoji: "5️⃣" },
+      { char: "ಒ", word: "ಒಂಟೆ (Camel)", emoji: "🐪" },
+      { char: "ಓ", word: "ಓಟ (Running)", emoji: "🏃" },
+      { char: "ಔ", word: "ಔಷಧ (Medicine)", emoji: "💊" },
+      { char: "ಅಂ", word: "ಅಂಬಾರಿ (Ambari)", emoji: "🎪" },
+      { char: "ಅಃ", word: "ಅಃ (ವಿಸರ್ಗ)", emoji: "✨" }
+    ];
+
+    const vyanjanaVarga = [
+      { char: "ಕ", word: "ಕಮಲ (Lotus)", emoji: "🪷" }, { char: "ಖ", word: "ಖಡ್ಗ (Sword)", emoji: "⚔️" }, { char: "ಗ", word: "ಗಣೇಶ (Ganesha)", emoji: "🐘" }, { char: "ಘ", word: "ಘಂಟೆ (Bell)", emoji: "🔔" }, { char: "ಙ", word: "ಙ", emoji: "🔤" },
+      { char: "ಚ", word: "ಚಮಚ (Spoon)", emoji: "🥄" }, { char: "ಛ", word: "ಛತ್ರಿ (Umbrella)", emoji: "☂️" }, { char: "ಜ", word: "ಜಹಜು (Ship)", emoji: "🚢" }, { char: "ಝ", word: "ಝರಿ (Stream)", emoji: "🌊" }, { char: "ಞ", word: "ಞ", emoji: "🔤" },
+      { char: "ಟ", word: "ಟೊಮೆಟೊ (Tomato)", emoji: "🍅" }, { char: "ಠ", word: "ಠಸ್ಸೆ (Stamp)", emoji: "🏷️" }, { char: "ಡ", word: "ಡಮರು (Damaru)", emoji: "🪘" }, { char: "ಢ", word: "ಢಕ್ಕೆ (Big Drum)", emoji: "🥁" }, { char: "ಣ", word: "ಬಾಣ (Arrow)", emoji: "🏹" },
+      { char: "ತ", word: "ತಬಲ (Tabla)", emoji: "🪕" }, { char: "ಥ", word: "ರಥ (Chariot)", emoji: "🏎️" }, { char: "ದ", word: "ದವಸ (Grains)", emoji: "🌾" }, { char: "ಧ", word: "ಧನಸ್ಸು (Bow)", emoji: "🏹" }, { char: "ನ", word: "ನವಿಲು (Peacock)", emoji: "🦚" },
+      { char: "ಪ", word: "ಪತಂಗ (Kite)", emoji: "🪁" }, { char: "ಫ", word: "ಫಲ (Fruit)", emoji: "🍎" }, { char: "ಬ", word: "ಬಾವಲಿ (Bat)", emoji: "🦇" }, { char: "ಭ", word: "ಭರಣಿ (Jar)", emoji: "🏺" }, { char: "ಮ", word: "ಮರ (Tree)", emoji: "🌳" }
+    ];
+
+    const vyanjanaAvarga = [
+      { char: "ಯ", word: "ಯಜ್ಞ (Yajna)", emoji: "🔥" }, { char: "ರ", word: "ರೈಲು (Train)", emoji: "🚆" }, { char: "ಲ", word: "ಲಡ್ಡು (Laddu)", emoji: "🟡" }, { char: "ವ", word: "ವೀರ (Hero)", emoji: "🦸" },
+      { char: "ಶ", word: "ಶಂಖ (Conch)", emoji: "🐚" }, { char: "ಷ", word: "ಷಟ್ಕೋಣ (Hexagon)", emoji: "🔷" }, { char: "ಸ", word: "ಸೇಬು (Apple)", emoji: "🍎" }, { char: "ಹ", word: "ಹಸು (Cow)", emoji: "🐄" }, { char: "ಳ", word: "ಕಳಶ (Pot)", emoji: "🏺" }
+    ];
+
+    const kagunitaEndings = ["", "ಾ", "ಿ", "ೀ", "ು", "ೂ", "ೃ", "ೆ", "ೇ", "ೈ", "ೊ", "ೋ", "ೌ", "ಂ", "ಃ"];
+
+    const sajateeyaData = [
+      { base: "ಕ", ottu: "ಕ್ಕ", eg: "ಅಕ್ಕ (Elder Sister)" },
+      { base: "ತ", ottu: "ತ್ತ", eg: "ಅತ್ತೆ (Aunt)" },
+      { base: "ನ", ottu: "ನ್ನ", eg: "ನನ್ನ (Mine)" },
+      { base: "ಪ", ottu: "ಪ್ಪ", eg: "ಅಪ್ಪ (Father)" },
+      { base: "ಮ", ottu: "ಮ್ಮ", eg: "ಅಮ್ಮ (Mother)" },
+      { base: "ಲ", ottu: "ಲ್ಲ", eg: "ಬೆಲ್ಲ (Jaggery)" }
+    ];
+
+    const vijateeyaData = [
+      { base: "ಸ+ತ", ottu: "ಸ್ತ", eg: "ಪುಸ್ತಕ (Book)" },
+      { base: "ಕ+ರ", ottu: "ಕ್ರ", eg: "ಚಕ್ರ (Wheel)" },
+      { base: "ಪ+ರ", ottu: "ಪ್ರ", eg: "ಪ್ರಾರ್ಥನೆ (Prayer)" },
+      { base: "ಶ+ರ", ottu: "ಶ್ರ", eg: "ಶ್ರಮ (Hard work)" },
+      { base: "ವ+ದ", ottu: "ವ್ದ", eg: "ದುಬ್ದ್" }
+    ];
+
+    const wordsData = {
+      2: ["ಅರ", "ಆನೆ", "ಮನೆ", "ಮರ", "ಕರಿ", "ಕವಿ", "ನದಿ", "ಗಿಡ", "ಬಲೆ", "ಹಸು"],
+      3: ["ಅಮರ", "ನಗರ", "ಜನಕ", "ಕಮಲ", "ಬಡಗ", "ಮಡಕೆ", "ಅರಸ", "ಕನಸು", "ತರಗತಿ"],
+      4: ["ಅವಸರ", "ಆಗಮನ", "ಉಪವನ", "ಜನಮನೆ", "ಸಮರಸ", "ನವನಗರ"],
+      "otta": ["ಅಮ್ಮ", "ಅಪ್ಪ", "ಪುಸ್ತಕ", "ಚಕ್ರ", "ಸೂರ್ಯ", "ಚಂದ್ರ", "ವಿದ್ಯಾರ್ಥಿ"]
+    };
+
+    const chitraData = [
+      { emoji: "🐘", correct: "ಆನೆ", options: ["ಆನೆ", "ಕುದುರೆ", "ಮನೆ", "ಗಿಡ"] },
+      { emoji: "🏠", correct: "ಮನೆ", options: ["ಶಾಲೆ", "ಮನೆ", "ನಗರ", "ದೋಣಿ"] },
+      { emoji: "🌳", correct: "ಮರ", options: ["ಹೂವು", "ಮರ", "ಕಲ್ಲು", "ನದಿ"] },
+      { emoji: "🦚", correct: "ನವಿಲು", options: ["ಗಿಳಿ", "ಕಾಗೆ", "ನವಿಲು", "ಕೋಳಿ"] },
+      { emoji: "📚", correct: "ಪುಸ್ತಕ", options: ["ಪೆನ್ಸಿಲ್", "ಪುಸ್ತಕ", "ಬ್ಯಾಗ್", "ಮೇಜು"] }
+    ];
+
+    const sentenceData = [
+      { target: ["ಇದು", "ನನ್ನ", "ಮನೆ."], scrambled: ["ಮನೆ.", "ಇದು", "ನನ್ನ"] },
+      { target: ["ಅಮರ", "ಶಾಲೆಗೆ", "ಹೋಗುತ್ತಾನೆ."], scrambled: ["ಹೋಗುತ್ತಾನೆ.", "ಅಮರ", "ಶಾಲೆಗೆ"] },
+      { target: ["ಮರದ", "ಮೇಲೆ", "ಗಿಳಿ", "ಕುಳಿತಿದೆ."], scrambled: ["ಕುಳಿತಿದೆ.", "ಮರದ", "ಗಿಳಿ", "ಮೇಲೆ"] }
+    ];
+
+    const paraData = [
+      {
+        text: "ನಮ್ಮ ಊರು ಹಂಚಿನಾಳ. ಹಂಚಿನಾಳ ಸುಂದರವಾದ ಗ್ರಾಮ. ನಮ್ಮ ಶಾಲೆಯ ಹೆಸರು ಸರಕಾರಿ ಹಿರಿಯ ಪ್ರಾಥಮಿಕ ಶಾಲೆ ಹಂಚಿನಾಳ. ಶಾಲೆಯಲ್ಲಿ ಸುಂದರವಾದ ಹೂದೋಟ ಮತ್ತು ಆಟದ ಮೈದಾನವಿದೆ.",
+        q: [
+          { question: "ನಮ್ಮ ಶಾಲೆಯ ಹೆಸರು ಏನು?", options: ["GHPS ಹಂಚಿನಾಳ", "GHPS ಹುಬ್ಬಳ್ಳಿ", "GHPS ಧಾರವಾಡ"], ans: 0 },
+          { question: "ಹಂಚಿನಾಳ ಯಾವ ರೀತಿಯ ಗ್ರಾಮ?", options: ["ಸುಂದರ ಗ್ರಾಮ", "ದೊಡ್ಡ ನಗರ", "ಕಾಡು"], ans: 0 }
+        ]
+      },
+      {
+        text: "ಆಕಾಶ್ ಮತ್ತು ಚೇತನ್ ಒಳ್ಳೆಯ ಸ್ನೇಹಿತರು. ಅವರಿಬ್ಬರೂ ಪ್ರತಿದಿನ ಒಟ್ಟಿಗೆ ಶಾಲೆಗೆ ಹೋಗುತ್ತಾರೆ. ತರಗತಿಯಲ್ಲಿ ಶಿಕ್ಷಕರು ಹೇಳಿಕೊಡುವ ಪಾಠವನ್ನು ಗಮನವಿಟ್ಟು ಕೇಳುತ್ತಾರೆ.",
+        q: [
+          { question: "ಆಕಾಶ್‌ನ ಸ್ನೇಹಿತ ಯಾರು?", options: ["ಚೇತನ್", "ರಮೇಶ್", "ಕಿರಣ್"], ans: 0 },
+          { question: "ಅವರು ಶಾಲೆಯಲ್ಲಿ ಏನು ಮಾಡುತ್ತಾರೆ?", options: ["ಪಾಠ ಕೇಳುತ್ತಾರೆ", "ಜಗಳ ಆಡುತ್ತಾರೆ", "ಮಲಗುತ್ತಾರೆ"], ans: 0 }
+        ]
+      },
+      {
+        text: "ಕನ್ನಡ ನಮ್ಮ ಮಾತೃಭಾಷೆ. ಕರ್ನಾಟಕದಲ್ಲಿ ನಾವೆಲ್ಲರೂ ಕನ್ನಡದಲ್ಲಿ ಮಾತನಾಡುತ್ತೇವೆ. ಕನ್ನಡ ಅಕ್ಷರಮಾಲೆಯಲ್ಲಿ ಒಟ್ಟು ೪೯ ಅಕ್ಷರಗಳಿವೆ. ಕನ್ನಡ ನಾಡು ನುಡಿ ನಮ್ಮ ಹೆಮ್ಮೆ.",
+        q: [
+          { question: "ಕನ್ನಡ ಅಕ್ಷರಮಾಲೆಯಲ್ಲಿ ಎಷ್ಟು ಅಕ್ಷರಗಳಿವೆ?", options: ["೪೯", "೫೨", "೪೫"], ans: 0 },
+          { question: "ನಮ್ಮ ಮಾತೃಭಾಷೆ ಯಾವುದು?", options: ["ಕನ್ನಡ", "ಹಿಂದಿ", "ಇಂಗ್ಲಿಷ್"], ans: 0 }
+        ]
+      }
+    ];
+
+    const quizPool = [
+      { q: "ಸ್ವರಾಕ್ಷರಗಳ ಮೊದಲ ಅಕ್ಷರ ಯಾವುದು?", options: ["ಅ", "ಕ", "ಆ", "ಇ"], ans: 0 },
+      { q: "'ಕ' ದ ನಂತರ ಬರುವ ವ್ಯಂಜನ ಯಾವುದು?", options: ["ಖ", "ಗ", "ಘ", "ಚ"], ans: 0 },
+      { q: "ಇವುಗಳಲ್ಲಿ ಸಜಾತೀಯ ಒತ್ತಕ್ಷರ ಪದ ಯಾವುದು?", options: ["ಅಮ್ಮ", "ಪುಸ್ತಕ", "ಚಕ್ರ", "ಸೂರ್ಯ"], ans: 0 },
+      { q: "'ಆನೆ' ಪದದಲ್ಲಿ ಮೊದಲ ಅಕ್ಷರ ಯಾವುದು?", options: ["ಆ", "ಅ", "ಇ", "ಈ"], ans: 0 },
+      { q: "ಕ + ಆ = ಏನು?", options: ["ಕಾ", "ಕಿ", "ಕು", "ಕೆ"], ans: 0 }
+    ];
+
+    /* ==========================================================
+       APP STATE & STORAGE
+       ========================================================== */
+    let studentState = {
+      name: "ವಿದ್ಯಾರ್ಥಿ",
+      class: "3",
+      xp: 120,
+      streak: 3,
+      level: "Developing",
+      badges: ["ಸ್ವರ ಸ್ನೇಹಿತ", "ಕಾಗುಣಿತ ವೀರ"]
+    };
+
+    function loadState() {
+      const saved = localStorage.getItem("fln_kannada_state");
+      if (saved) {
+        studentState = JSON.parse(saved);
+      }
+      updateHeaderUI();
+    }
+
+    function saveState() {
+      localStorage.setItem("fln_kannada_state", JSON.stringify(studentState));
+      updateHeaderUI();
+    }
+
+    function addXP(amount) {
+      studentState.xp += amount;
+      saveState();
+      try { confetti({ particleCount: 40, spread: 60, origin: { y: 0.8 } }); } catch(e){}
+    }
+
+    function updateHeaderUI() {
+      document.getElementById('headerStudentName').innerText = studentState.name;
+      document.getElementById('headerXP').innerText = studentState.xp;
+      document.getElementById('dashXP').innerText = studentState.xp;
+      document.getElementById('dashStreak').innerText = studentState.streak + " Days";
+      document.getElementById('dashLevel').innerText = studentState.level;
+      document.getElementById('certStudentName').innerText = `ಕುಮಾರ / ಕುಮಾರಿ ${studentState.name} (ತರಗತಿ ${studentState.class})`;
+      renderBadges();
+    }
+
+    /* ==========================================================
+       SPEECH SYNTHESIS HELPER
+       ========================================================== */
+    function speakKannada(text, rate = 1) {
+      if ('speechSynthesis' in window) {
+        window.speechSynthesis.cancel();
+        const utter = new SpeechSynthesisUtterance(text);
+        utter.lang = 'kn-IN';
+        utter.rate = rate;
+        window.speechSynthesis.speak(utter);
+      }
+    }
+
+    /* ==========================================================
+       NAVIGATION CONTROLLER
+       ========================================================== */
+    function switchTab(tabId) {
+      document.querySelectorAll('.view-section').forEach(sec => sec.classList.remove('active'));
+      document.querySelectorAll('.nav-btn').forEach(btn => btn.classList.remove('active'));
+
+      const target = document.getElementById(`view-${tabId}`);
+      if (target) {
+        target.classList.add('active');
+      }
+
+      const activeBtn = Array.from(document.querySelectorAll('.nav-bar button')).find(b => b.getAttribute('onclick')?.includes(tabId));
+      if (activeBtn) activeBtn.classList.add('active');
+
+      if (tabId === 'drawing') initCanvas();
+      if (tabId === 'quiz') startQuiz();
+    }
+
+    /* ==========================================================
+       MODULE 1: SWARA
+       ========================================================== */
+    let currentSwara = swaraList[0];
+    function renderSwaras() {
+      const grid = document.getElementById('swaraGrid');
+      grid.innerHTML = '';
+      swaraList.forEach((item, index) => {
+        const btn = document.createElement('div');
+        btn.className = `letter-card ${index === 0 ? 'selected' : ''}`;
+        btn.innerText = item.char;
+        btn.onclick = () => {
+          document.querySelectorAll('#swaraGrid .letter-card').forEach(c => c.classList.remove('selected'));
+          btn.classList.add('selected');
+          selectSwara(item);
+        };
+        grid.appendChild(btn);
+      });
+    }
+
+    function selectSwara(item) {
+      currentSwara = item;
+      document.getElementById('swaraBigChar').innerText = item.char;
+      document.getElementById('swaraWord').innerText = `${item.char} → ${item.word}`;
+      document.getElementById('swaraEmoji').innerText = item.emoji;
+      speakKannada(item.char);
+      addXP(2);
+    }
+
+    function speakCurrentSwara(rate = 1) {
+      speakKannada(currentSwara.char, rate);
+    }
+
+    function playAllSwaras() {
+      let str = swaraList.map(s => s.char).join(', ');
+      speakKannada(str, 0.85);
+    }
+
+    function traceLetterFromCurrent() {
+      switchTab('drawing');
+      setTraceChar(currentSwara.char);
+    }
+
+    /* ==========================================================
+       MODULE 2: VYANJANA
+       ========================================================== */
+    let currentVyanjana = vyanjanaVarga[0];
+    function renderVyanjanas() {
+      const vGrid = document.getElementById('vyanjanaVargaGrid');
+      const avGrid = document.getElementById('vyanjanaAvargaGrid');
+      vGrid.innerHTML = ''; avGrid.innerHTML = '';
+
+      vyanjanaVarga.forEach((item, idx) => {
+        const c = document.createElement('div');
+        c.className = `letter-card ${idx === 0 ? 'selected' : ''}`;
+        c.innerText = item.char;
+        c.onclick = () => selectVyanjana(item, c);
+        vGrid.appendChild(c);
+      });
+
+      vyanjanaAvarga.forEach((item) => {
+        const c = document.createElement('div');
+        c.className = 'letter-card';
+        c.innerText = item.char;
+        c.onclick = () => selectVyanjana(item, c);
+        avGrid.appendChild(c);
+      });
+    }
+
+    function selectVyanjana(item, elem) {
+      currentVyanjana = item;
+      document.querySelectorAll('#vyanjanaVargaGrid .letter-card, #vyanjanaAvargaGrid .letter-card').forEach(e => e.classList.remove('selected'));
+      elem.classList.add('selected');
+      document.getElementById('vyanjanaBigChar').innerText = item.char;
+      document.getElementById('vyanjanaWord').innerText = `${item.char} → ${item.word}`;
+      document.getElementById('vyanjanaEmoji').innerText = item.emoji;
+      speakKannada(item.char);
+      addXP(2);
+    }
+
+    function speakCurrentVyanjana(rate = 1) {
+      speakKannada(currentVyanjana.char, rate);
+    }
+
+    function traceVyanjanaCurrent() {
+      switchTab('drawing');
+      setTraceChar(currentVyanjana.char);
+    }
+
+    /* ==========================================================
+       MODULE 3: KAGUNITA
+       ========================================================== */
+    function renderKagunita() {
+      const base = document.getElementById('kagunitaSelect').value;
+      const grid = document.getElementById('kagunitaGrid');
+      grid.innerHTML = '';
+
+      kagunitaEndings.forEach(matra => {
+        const kagLetter = base + matra;
+        const card = document.createElement('div');
+        card.className = 'letter-card';
+        card.style.fontSize = '1.5rem';
+        card.innerText = kagLetter;
+        card.onclick = () => {
+          speakKannada(kagLetter);
+          addXP(1);
+        };
+        grid.appendChild(card);
+      });
+    }
+
+    function playAllKagunita() {
+      const base = document.getElementById('kagunitaSelect').value;
+      const allKag = kagunitaEndings.map(m => base + m).join(', ');
+      speakKannada(allKag, 0.8);
+    }
+
+    /* ==========================================================
+       MODULE 4: OTTAKSHARA
+       ========================================================== */
+    function showOttaksharaType(type) {
+      const container = document.getElementById('ottaksharaContainer');
+      container.innerHTML = '';
+      const list = type === 'sajateeya' ? sajateeyaData : vijateeyaData;
+
+      list.forEach(item => {
+        const div = document.createElement('div');
+        div.className = 'letter-card';
+        div.style.fontSize = '1.1rem';
+        div.innerHTML = `<div style="font-size:1.8rem; font-weight:900; color:#1e40af;">${item.ottu}</div><div style="font-size:0.85rem; margin-top:4px;">${item.eg}</div>`;
+        div.onclick = () => {
+          speakKannada(item.eg);
+          addXP(3);
+        };
+        container.appendChild(div);
+      });
+    }
+
+    /* ==========================================================
+       MODULE 5: PADA
+       ========================================================== */
+    function renderWords(type) {
+      const grid = document.getElementById('padaGrid');
+      grid.innerHTML = '';
+      const words = wordsData[type] || [];
+      words.forEach(w => {
+        const c = document.createElement('div');
+        c.className = 'letter-card';
+        c.style.fontSize = '1.3rem';
+        c.innerText = w;
+        c.onclick = () => {
+          speakKannada(w);
+          addXP(2);
+        };
+        grid.appendChild(c);
+      });
+    }
+
+    /* ==========================================================
+       MODULE 6: CHITRA-PADA MATCH
+       ========================================================== */
+    let chitraIdx = 0;
+    function renderChitraGame() {
+      const item = chitraData[chitraIdx];
+      document.getElementById('chitraEmoji').innerText = item.emoji;
+      document.getElementById('chitraFeedback').innerText = '';
+      const optContainer = document.getElementById('chitraOptions');
+      optContainer.innerHTML = '';
+
+      item.options.forEach(opt => {
+        const btn = document.createElement('button');
+        btn.className = 'quiz-opt-btn';
+        btn.innerText = opt;
+        btn.onclick = () => {
+          if (opt === item.correct) {
+            document.getElementById('chitraFeedback').innerHTML = `<span style="color:var(--success)">🎉 ಸರಿ ಉತ್ತರ! (+10 XP)</span>`;
+            speakKannada("ಸರಿ ಉತ್ತರ! " + opt);
+            addXP(10);
+            setTimeout(() => {
+              chitraIdx = (chitraIdx + 1) % chitraData.length;
+              renderChitraGame();
+            }, 1200);
+          } else {
+            document.getElementById('chitraFeedback').innerHTML = `<span style="color:var(--danger)">❌ ತಪ್ಪು! ಮತ್ತೆ ಪ್ರಯತ್ನಿಸಿ.</span>`;
+            speakKannada("ಮತ್ತೆ ಪ್ರಯತ್ನಿಸಿ");
+          }
+        };
+        optContainer.appendChild(btn);
+      });
+    }
+
+    /* ==========================================================
+       MODULE 7: VAKYA BUILDER
+       ========================================================== */
+    let sentenceIdx = 0;
+    let assembledWords = [];
+
+    function initSentenceBuilder() {
+      const current = sentenceData[sentenceIdx];
+      document.getElementById('vakyaHint').innerText = `ಗುರಿ ವಾಕ್ಯ: "${current.target.join(' ')}"`;
+      document.getElementById('vakyaFeedback').innerText = '';
+      assembledWords = [];
+      renderSentenceZones();
+    }
+
+    function renderSentenceZones() {
+      const current = sentenceData[sentenceIdx];
+      const dropZone = document.getElementById('vakyaDropZone');
+      const bank = document.getElementById('vakyaTileBank');
+
+      dropZone.innerHTML = '';
+      bank.innerHTML = '';
+
+      assembledWords.forEach((word, idx) => {
+        const tile = document.createElement('span');
+        tile.className = 'word-tile';
+        tile.innerText = word + ' ❌';
+        tile.onclick = () => {
+          assembledWords.splice(idx, 1);
+          renderSentenceZones();
+        };
+        dropZone.appendChild(tile);
+      });
+
+      current.scrambled.forEach((word) => {
+        if (!assembledWords.includes(word)) {
+          const tile = document.createElement('span');
+          tile.className = 'word-tile';
+          tile.innerText = word;
+          tile.onclick = () => {
+            assembledWords.push(word);
+            speakKannada(word);
+            renderSentenceZones();
+          };
+          bank.appendChild(tile);
+        }
+      });
+    }
+
+    function checkSentence() {
+      const current = sentenceData[sentenceIdx];
+      if (assembledWords.join(' ') === current.target.join(' ')) {
+        document.getElementById('vakyaFeedback').innerHTML = `<span style="color:var(--success)">🎉 ಅದ್ಭುತ! ವಾಕ್ಯ ಸರಿಯಾಗಿದೆ (+20 XP)</span>`;
+        speakKannada("ಅದ್ಭುತ! ವಾಕ್ಯ ಸರಿಯಾಗಿದೆ. " + current.target.join(' '));
+        addXP(20);
+      } else {
+        document.getElementById('vakyaFeedback').innerHTML = `<span style="color:var(--danger)">💡 ಪದಗಳ ಕ್ರಮ ತಪ್ಪಾಗಿದೆ, ಮರುಹೊಂದಿಸಿ!</span>`;
+      }
+    }
+
+    function resetSentence() {
+      assembledWords = [];
+      renderSentenceZones();
+    }
+
+    function nextSentence() {
+      sentenceIdx = (sentenceIdx + 1) % sentenceData.length;
+      initSentenceBuilder();
+    }
+
+    /* ==========================================================
+       MODULE 8: PARA & COMPREHENSION
+       ========================================================== */
+    let curParaIdx = 0;
+    function loadPara(idx) {
+      curParaIdx = idx;
+      const p = paraData[idx];
+      document.getElementById('paraText').innerText = p.text;
+      const qDiv = document.getElementById('paraQuestions');
+      qDiv.innerHTML = '';
+
+      p.q.forEach((item, qIdx) => {
+        const block = document.createElement('div');
+        block.style.margin = '15px 0';
+        block.innerHTML = `<div><strong>${qIdx + 1}. ${item.question}</strong></div>`;
+        const optGrid = document.createElement('div');
+        optGrid.className = 'quiz-options';
+
+        item.options.forEach((opt, optIdx) => {
+          const btn = document.createElement('button');
+          btn.className = 'quiz-opt-btn';
+          btn.innerText = opt;
+          btn.onclick = () => {
+            if (optIdx === item.ans) {
+              btn.style.background = '#86efac';
+              speakKannada("ಸರಿ ಉತ್ತರ");
+              addXP(10);
+            } else {
+              btn.style.background = '#fca5a5';
+              speakKannada("ತಪ್ಪು ಉತ್ತರ");
+            }
+          };
+          optGrid.appendChild(btn);
+        });
+        block.appendChild(optGrid);
+        qDiv.appendChild(block);
+      });
+    }
+
+    function readParaSpeech(rate = 1) {
+      speakKannada(paraData[curParaIdx].text, rate);
+    }
+
+    /* ==========================================================
+       MODULE 9: CANVAS DRAWING & TRACING
+       ========================================================== */
+    let canvas, ctx;
+    let isDrawing = false;
+    let brushColor = '#1e40af';
+    let currentTraceChar = 'ಅ';
+
+    function initCanvas() {
+      canvas = document.getElementById('drawCanvas');
+      ctx = canvas.getContext('2d');
+      ctx.lineWidth = 8;
+      ctx.lineCap = 'round';
+      ctx.lineJoin = 'round';
+
+      // Mouse & Touch events
+      canvas.onmousedown = (e) => startDraw(e.offsetX, e.offsetY);
+      canvas.onmousemove = (e) => draw(e.offsetX, e.offsetY);
+      canvas.onmouseup = () => isDrawing = false;
+
+      canvas.ontouchstart = (e) => {
+        e.preventDefault();
+        const rect = canvas.getBoundingClientRect();
+        startDraw(e.touches[0].clientX - rect.left, e.touches[0].clientY - rect.top);
+      };
+      canvas.ontouchmove = (e) => {
+        e.preventDefault();
+        const rect = canvas.getBoundingClientRect();
+        draw(e.touches[0].clientX - rect.left, e.touches[0].clientY - rect.top);
+      };
+      canvas.ontouchend = () => isDrawing = false;
+
+      drawTraceLetter();
+    }
+
+    function startDraw(x, y) {
+      isDrawing = true;
+      ctx.beginPath();
+      ctx.moveTo(x, y);
+    }
+
+    function draw(x, y) {
+      if (!isDrawing) return;
+      ctx.strokeStyle = brushColor;
+      ctx.lineTo(x, y);
+      ctx.stroke();
+    }
+
+    function setBrushColor(color) { brushColor = color; }
+
+    function clearCanvas() {
+      ctx.clearRect(0, 0, canvas.width, canvas.height);
+      drawTraceLetter();
+    }
+
+    function setTraceChar(char) {
+      currentTraceChar = char;
+      clearCanvas();
+    }
+
+    function drawTraceLetter() {
+      if (!currentTraceChar) return;
+      ctx.save();
+      ctx.font = 'bold 200px "Noto Sans Kannada"';
+      ctx.fillStyle = '#e2e8f0';
+      ctx.textAlign = 'center';
+      ctx.textBaseline = 'middle';
+      ctx.fillText(currentTraceChar, canvas.width / 2, canvas.height / 2 + 10);
+      ctx.restore();
+    }
+
+    function saveWriting() {
+      addXP(20);
+      alert("🎉 ಅಭಿನಂದನೆಗಳು! ಬರವಣಿಗೆ ಪೂರ್ಣಗೊಂಡಿದೆ. (+20 XP ಗಳಿಸಿದ್ದೀರಿ)");
+    }
+
+    /* ==========================================================
+       MODULE 10: QUIZ ZONE
+       ========================================================== */
+    let quizIdx = 0;
+    let quizTimerInterval;
+    let quizTimeLeft = 10;
+
+    function startQuiz() {
+      quizIdx = 0;
+      loadQuizQuestion();
+    }
+
+    function loadQuizQuestion() {
+      clearInterval(quizTimerInterval);
+      if (quizIdx >= quizPool.length) {
+        document.getElementById('quizQuestionText').innerText = "🏆 ರಸಪ್ರಶ್ನೆ ಪೂರ್ಣಗೊಂಡಿದೆ!";
+        document.getElementById('quizOptionButtons').innerHTML = `<button class="btn btn-primary" onclick="startQuiz()">🔄 ಮತ್ತೆ ಆಡಿ</button>`;
+        document.getElementById('quizResultMsg').innerText = "ಅದ್ಭುತ ಸಾಧನೆ! +50 XP";
+        addXP(50);
+        return;
+      }
+
+      const q = quizPool[quizIdx];
+      document.getElementById('quizCurrentIndex').innerText = quizIdx + 1;
+      document.getElementById('quizQuestionText').innerText = q.q;
+      document.getElementById('quizResultMsg').innerText = '';
+      
+      const optContainer = document.getElementById('quizOptionButtons');
+      optContainer.innerHTML = '';
+
+      q.options.forEach((opt, idx) => {
+        const btn = document.createElement('button');
+        btn.className = 'quiz-opt-btn';
+        btn.innerText = opt;
+        btn.onclick = () => selectQuizAnswer(idx === q.ans);
+        optContainer.appendChild(btn);
+      });
+
+      quizTimeLeft = 10;
+      document.getElementById('quizTimer').innerText = quizTimeLeft;
+      quizTimerInterval = setInterval(() => {
+        quizTimeLeft--;
+        document.getElementById('quizTimer').innerText = quizTimeLeft;
+        if (quizTimeLeft <= 0) {
+          clearInterval(quizTimerInterval);
+          selectQuizAnswer(false);
+        }
+      }, 1000);
+    }
+
+    function selectQuizAnswer(isCorrect) {
+      clearInterval(quizTimerInterval);
+      if (isCorrect) {
+        document.getElementById('quizResultMsg').innerHTML = `<span style="color:var(--success)">🎉 ಸರಿ ಉತ್ತರ! (+15 XP)</span>`;
+        speakKannada("ಸರಿ ಉತ್ತರ");
+        addXP(15);
+      } else {
+        document.getElementById('quizResultMsg').innerHTML = `<span style="color:var(--danger)">❌ ತಪ್ಪು ಉತ್ತರ!</span>`;
+        speakKannada("ತಪ್ಪು ಉತ್ತರ");
+      }
+      setTimeout(() => {
+        quizIdx++;
+        loadQuizQuestion();
+      }, 1200);
+    }
+
+    /* ==========================================================
+       MODULE 11: GAMES ZONE
+       ========================================================== */
+    function initBalloonGame() {
+      const area = document.getElementById('gamePlayArea');
+      area.innerHTML = `
+        <div style="width:100%;">
+          <h4>🎈 'ಅ' ಕಾರದ ಬಲೂನ್‌ಗಳನ್ನು ಹೊಡೆದು ಪಾಯಿಂಟ್ಸ್ ಗಳಿಸಿ:</h4>
+          <div id="balloonStage" style="display:flex; justify-content:space-around; margin-top:20px;"></div>
+        </div>
+      `;
+      const stage = document.getElementById('balloonStage');
+      const letters = ["ಅ", "ಕ", "ಅ", "ಮ", "ಅ", "ರ"];
+      letters.forEach(letter => {
+        const balloon = document.createElement('div');
+        balloon.style.cssText = "width:60px; height:75px; background:#ef4444; border-radius:50% 50% 50% 50% / 40% 40% 60% 60%; color:#fff; display:flex; align-items:center; justify-content:center; font-size:1.5rem; font-weight:800; cursor:pointer; transition:all 0.2s;";
+        balloon.innerText = letter;
+        balloon.onclick = () => {
+          if (letter === "ಅ") {
+            balloon.style.transform = "scale(1.4)";
+            balloon.style.opacity = "0";
+            speakKannada("ಪಾಪ್! ಅ");
+            addXP(10);
+            setTimeout(() => balloon.remove(), 200);
+          } else {
+            speakKannada("ತಪ್ಪು ಬಲೂನ್");
+          }
+        };
+        stage.appendChild(balloon);
+      });
+    }
+
+    function initMemoryGame() {
+      const area = document.getElementById('gamePlayArea');
+      area.innerHTML = '<div style="width:100%;"><h4>🃏 ಕಾರ್ಡ್ ತಿರುಗಿಸಿ ಒಂದೇ ಅಕ್ಷರ ಹೊಂದಿಸಿ:</h4><div id="memGrid" class="letter-grid" style="grid-template-columns:repeat(4, 1fr); max-width:320px; margin:15px auto;"></div></div>';
+      const memGrid = document.getElementById('memGrid');
+      const pairs = ["ಅ", "ಅ", "ಕ", "ಕ", "ಮ", "ಮ", "ರ", "ರ"].sort(() => Math.random() - 0.5);
+
+      pairs.forEach(char => {
+        const card = document.createElement('div');
+        card.className = 'letter-card';
+        card.innerText = "❓";
+        card.onclick = () => {
+          card.innerText = char;
+          speakKannada(char);
+          addXP(5);
+        };
+        memGrid.appendChild(card);
+      });
+    }
+
+    /* ==========================================================
+       GAMIFICATION & BADGES
+       ========================================================== */
+    const allBadges = [
+      { id: "swara", icon: "🏅", title: "ಸ್ವರ ಸ್ನೇಹಿತ" },
+      { id: "vyanjana", icon: "⚔️", title: "ವ್ಯಂಜನ ವೀರ" },
+      { id: "kagunita", icon: "🎵", title: "ಕಾಗುಣಿತ ಮಾಸ್ಟರ್" },
+      { id: "ottakshara", icon: "🔗", title: "ಒತ್ತಕ್ಷರ ಚಾಂಪಿಯನ್" },
+      { id: "pada", icon: "📚", title: "ಪದ ಪಂಡಿತ" },
+      { id: "champion", icon: "👑", title: "FLN Champion" }
+    ];
+
+    function renderBadges() {
+      const container = document.getElementById('badgeContainer');
+      if (!container) return;
+      container.innerHTML = '';
+      allBadges.forEach(b => {
+        const div = document.createElement('div');
+        div.className = 'badge-card unlocked';
+        div.innerHTML = `<div class="badge-icon">${b.icon}</div><div class="badge-title">${b.title}</div>`;
+        container.appendChild(div);
+      });
+    }
+
+    /* ==========================================================
+       MODAL & LOGIN CONTROLLERS
+       ========================================================== */
+    function openLoginModal() { document.getElementById('loginModal').style.display = 'flex'; }
+    function closeLoginModal() { document.getElementById('loginModal').style.display = 'none'; }
+    
+    function saveStudentProfile() {
+      const name = document.getElementById('inputStudentName').value.trim();
+      const cls = document.getElementById('inputStudentClass').value;
+      if (name) studentState.name = name;
+      studentState.class = cls;
+      saveState();
+      closeLoginModal();
+    }
+
+    function openDiagnosticModal() { document.getElementById('diagModal').style.display = 'flex'; }
+    function closeDiagModal() { document.getElementById('diagModal').style.display = 'none'; }
+    
+    function answerDiag(isCorrect) {
+      if (isCorrect) {
+        alert("🎉 ಅಭಿನಂದನೆಗಳು! ನೀವು 'Proficient' ಹಂತದಲ್ಲಿದ್ದೀರಿ.");
+        studentState.level = "Proficient";
+      } else {
+        alert("💡 ನೀವು 'Developing' ಹಂತದಲ್ಲಿದ್ದೀರಿ. ಕಾಗುಣಿತ ಮತ್ತು ಪದಗಳನ್ನು ಅಭ್ಯಾಸ ಮಾಡಿ.");
+        studentState.level = "Developing";
+      }
+      saveState();
+      closeDiagModal();
+    }
+
+    /* ==========================================================
+       WORKSHEET DYNAMIC GENERATOR
+       ========================================================== */
+    function generateWorksheet() {
+      const content = document.getElementById('wsGeneratedContent');
+      let html = '';
+      if (document.getElementById('wsSwaras').checked) {
+        html += `
+          <div style="margin:15px 0;">
+            <p><strong>೧. ಬಿಟ್ಟುಹೋದ ಸ್ವರಾಕ್ಷರಗಳನ್ನು ಬರೆಯಿರಿ:</strong></p>
+            <p style="font-size:1.3rem; letter-spacing:8px; margin:10px 0;">ಅ ___ ಇ ___ ಉ ___ ಋ ___ ಏ ___ ಒ ___ ಔ ___ ಅಃ</p>
+          </div>
+        `;
+      }
+      if (document.getElementById('wsKagunita').checked) {
+        html += `
+          <div style="margin:15px 0;">
+            <p><strong>೨. 'ಗ' ಮತ್ತು 'ತ' ಅಕ್ಷರಗಳ ಕಾಗುಣಿತ ಪೂರ್ಣಗೊಳಿಸಿ:</strong></p>
+            <p style="font-size:1.1rem; line-height:2.2;">ಗ, ____, ಗಿ, ____, ಗು, ಗೂ, ಗೃ, ಗೆ, ____, ಗೈ, ಗೊ, ಗೋ, ಗೌ, ಗಂ, ಗಃ</p>
+          </div>
+        `;
+      }
+      if (document.getElementById('wsWords').checked) {
+        html += `
+          <div style="margin:15px 0;">
+            <p><strong>೩. ಅಕ್ಷರಗಳನ್ನು ಜೋಡಿಸಿ ಪದ ಬರೆಯಿರಿ:</strong></p>
+            <p style="line-height:2.4;">ಅ) ನೆ + ಮಾ = ____________ &nbsp;&nbsp;&nbsp;&nbsp; ಆ) ರ + ಗ + ನ = ____________ &nbsp;&nbsp;&nbsp;&nbsp; ಇ) ತ + ಸ + ಪು + ಕ = ____________</p>
+          </div>
+        `;
+      }
+      content.innerHTML = html;
+      alert("✅ ವರ್ಕ್‌ಶೀಟ್ ಯಶಸ್ವಿಯಾಗಿ ರಚನೆಯಾಗಿದೆ. 'Print Worksheet' ಬಟನ್ ಕ್ಲಿಕ್ ಮಾಡಿ!");
+    }
+
+    /* ==========================================================
+       APP INITIALIZATION
+       ========================================================== */
+    window.addEventListener('DOMContentLoaded', () => {
+      loadState();
+      renderSwaras();
+      renderVyanjanas();
+      renderKagunita();
+      showOttaksharaType('sajateeya');
+      renderWords(2);
+      renderChitraGame();
+      initSentenceBuilder();
+      loadPara(0);
+    });
+  </script>
+</body>
+</html>
